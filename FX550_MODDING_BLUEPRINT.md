@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-FX550 - Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-FX550 / DMC-FX580 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FX550110.bin` (v1.10, 10028544 bytes)
-- **MD5 (@0x040)**: `2e141c7a7a155c6d23d847c0b6d0ccef` (verified)
-- **SHA-256 roundtrip**: `05cf055c3305e117e3cc2091e4c627a4d732d5ef5407adfb7de0938cba7149bc`
-- **SDRAM VMA**: `0x77900000`
-- **Ghidra 12.2 C**: **7 190 functions** (99.99% clean, 313 216 lines, 7.62 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (13)
+- **Camera**: Panasonic Lumix DMC-FX550 / DMC-FX580
+- **SoC / CPU**: Venus Engine V (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FX550110.bin` (v1.10, `10028544` bytes / `0x990600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `2e141c7a7a155c6d23d847c0b6d0ccef` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `05cf055c3305e117e3cc2091e4c627a4d732d5ef5407adfb7de0938cba7149bc`
+- **SDRAM Load Address (VMA)**: `0x77900000`
+- **Ghidra 12.2 C Decompilation**: **7 190 functions** (**99.99% clean**, 313 216 lines, 7.62 MB) in `decompiled/fx550_program_all.c`
+
+---
+
+## 2. Partition Table (13 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -24,7 +32,9 @@
 | `11` | `ninsho_fc1` | `0x970600` | `0x4000` (16 KB) | `0x0111c000` |
 | `12` | `ninsho_fc2` | `0x974600` | `0x1c000` (112 KB) | `0x01120000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FX550 v1.10 ===
